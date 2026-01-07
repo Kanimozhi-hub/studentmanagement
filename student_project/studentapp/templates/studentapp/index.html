@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Manager</title>
+</head>
+<body>
+
+<h1>Student Management</h1>
+
+<form method="post" action="/api/students/">
+    {% csrf_token %}
+    <input name="name" placeholder="Name" required><br><br>
+    <input name="email" placeholder="Email" required><br><br>
+    <input name="course" placeholder="Course" required><br><br>
+    <input name="age" placeholder="Age" required><br><br>
+    <button type="submit">Add Student</button>
+</form>
+
+<hr>
+
+{% for s in students %}
+<div>
+    <h3>{{ s.name }}</h3>
+    <p>Email: {{ s.email }}</p>
+    <p>Course: {{ s.course }}</p>
+    <p>Age: {{ s.age }}</p>
+</div>
+<hr>
+{% endfor %}
+
+</body>
+</html>
